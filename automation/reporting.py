@@ -30,6 +30,13 @@ def _retry(fn, attempts: int = 3, base_delay: float = 2.0):
     for i in range(attempts):
         try:
             return fn()
+        except smtplib.SMTPAuthenticationError as e:
+            # A rejected login will not fix itself; retrying makes Gmail hang up.
+            raise RuntimeError(
+                "Gmail rejected the login (%s %s). Check SMTP_USER is the account that "
+                "created the App Password, 2-Step Verification is on, and "
+                "SMTP_APP_PASSWORD is a current App Password." % (e.smtp_code, e.smtp_error.decode(errors="replace"))
+            ) from None
         except Exception:
             if i == attempts - 1:
                 raise
@@ -181,10 +188,24 @@ def send_email(subject: str, text: str, html_body: str, smtp_user: str,
 
     def _send():
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
-            smtp.login(smtp_user, app_password)
+            # AUTH PLAIN only: smtplib.login() falls back to AUTH LOGIN after a 535,
+            # Gmail then hangs up and the real "bad credentials" error is lost.
+            smtp.ehlo()
+            smtp.user, smtp.password = smtp_user, app_password.replace(" ", "")
+            smtp.auth("PLAIN", smtp.auth_plain)
             smtp.send_message(msg)
     _retry(_send)
 
 
+_PLACEHOLDERS = ("paste-the-id", "xxxx xxxx", "your.sender@", "boss.inbox@")
+
+
 def env(name: str, default: str = "") -> str:
-    return os.environ.get(name, default).strip()
+    """Read a setting; values still holding the .env.example placeholder count as unset."""
+    v = os.environ.get(name, default).strip()
+    if any(p in v for p in _PLACEHOLDERS):
+        return default
+    if name.endswith("CREDENTIALS") and v and not os.path.isfile(v):
+        print(f"[warn] {name} points to a file that does not exist: {v}")
+        return default
+    return v
