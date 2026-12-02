@@ -2,7 +2,7 @@
   "company": "OpenConstructionERP AI Marketing Agency",
   "product": "OpenConstructionERP",
   "product_repo": "https://github.com/datadrivenconstruction/OpenConstructionERP",
-  "timezone": "Eastern European",
+  "timezone": "Asia/Dubai",
   "reports_dir": "reports",
   "outputs_dir": "outputs",
   "min_artifact_bytes": 200,
@@ -23,42 +23,42 @@
     {
       "id": "seo-aeo",
       "name": "SEO/AEO Specialist",
-      "kit": "seo",
+      "kit": "seo-employee",
       "task": "Keyword research; SEO article and answer-engine FAQ",
       "expected_output": "outputs/seo-aeo/YYYY-MM-DD-seo-report.md"
     },
     {
       "id": "web-dev",
       "name": "Web Developer",
-      "kit": "web-dev",
+      "kit": "web-dev-employee",
       "task": "Read-only website and docs audit; issue list",
       "expected_output": "outputs/web-dev/YYYY-MM-DD-site-audit.md"
     },
     {
       "id": "social-media",
       "name": "Social Media Manager",
-      "kit": "social-media",
+      "kit": "social-media-employee",
       "task": "LinkedIn post drafts and weekly content calendar",
       "expected_output": "outputs/social-media/YYYY-MM-DD-posts.md"
     },
     {
       "id": "ad-manager",
       "name": "Ad Manager",
-      "kit": "ad-manager",
+      "kit": "ad-manager-employee",
       "task": "Campaign plan, draft ads and budget proposal (no spending)",
       "expected_output": "outputs/ad-manager/YYYY-MM-DD-campaign-plan.md"
     },
     {
       "id": "customer-satisfaction",
       "name": "Customer Satisfaction",
-      "kit": "customer-satisfaction",
+      "kit": "customer-satisfaction-employee",
       "task": "FAQ updates and replies to synthetic customer enquiries",
       "expected_output": "outputs/customer-satisfaction/YYYY-MM-DD-support.md"
     },
     {
       "id": "sales",
       "name": "Sales Rep",
-      "kit": "sales",
+      "kit": "sales-employee",
       "task": "Company-level prospect list and outreach drafts (not sent)",
       "expected_output": "outputs/sales/YYYY-MM-DD-prospects.md"
     }
