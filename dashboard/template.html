@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agency – Command Center</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f4f7; --surface-1: #ffffff; --surface-2: #f7f8fa; --side: #0f1726; --side-text: #c9d2e3; --side-dim: #7c879c;
+    --text-primary: #141821; --text-secondary: #5f6675; --hairline: rgba(15,23,38,0.09); --grid: #e9ebef; --axis: #c4c8d0;
+    --series-1: #257de0; --series-1-soft: rgba(37,125,224,0.12); --accent: #3b5bdb;
+    --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --missing: #9a9a9a;
+    --good-soft: rgba(10,172,35,.10); --bad-soft: rgba(220,60,61,.08);
+    --shadow: 0 1px 2px rgba(15,23,38,.04), 0 4px 16px rgba(15,23,38,.05);
+    --radius: 14px;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0c0e12; --surface-1: #15181e; --surface-2: #1b1f26; --side: #090b0f; --side-text: #c9d2e3; --side-dim: #6b7486;
+    --text-primary: #eef0f4; --text-secondary: #9aa1ae; --hairline: rgba(255,255,255,0.08); --grid: #262a32; --axis: #444a55;
+    --series-1: #338ced; --series-1-soft: rgba(51,140,237,0.18); --accent: #7c95f2; --missing: #7a7a7a;
+    --good-soft: rgba(10,172,35,.14); --bad-soft: rgba(220,60,61,.14);
+    --shadow: 0 1px 2px rgba(0,0,0,.3);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+         background: var(--bg); color: var(--text-primary); display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+  button, input, select { font: inherit; color: inherit; }
+
+  /* Sidebar */
+  aside { background: var(--side); color: var(--side-text); padding: 22px 16px; position: sticky; top: 0; height: 100vh;
+          display: flex; flex-direction: column; gap: 22px; }
+  .brand { display: flex; gap: 10px; align-items: center; padding: 0 6px; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center; font-weight: 700; color: #fff;
+          background: linear-gradient(135deg, #3b5bdb, #257de0); }
+  .brand b { display: block; color: #fff; font-size: 14px; line-height: 1.2; }
+  .brand span { font-size: 12px; color: var(--side-dim); }
+  nav { display: flex; flex-direction: column; gap: 2px; }
+  nav a { color: var(--side-text); text-decoration: none; padding: 8px 10px; border-radius: 8px; display: flex; gap: 10px; align-items: center; }
+  nav a:hover, nav a.on { background: rgba(255,255,255,.07); color: #fff; }
+  nav svg { width: 16px; height: 16px; opacity: .8; }
+  .side-h { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--side-dim); padding: 0 10px; margin-bottom: 6px; }
+  #day-list { display: flex; flex-direction: column; gap: 2px; overflow: auto; }
+  #day-list button { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 8px; display: flex; justify-content: space-between;
+                     align-items: center; font-size: 13px; }
+  #day-list button:hover { background: rgba(255,255,255,.06); }
+  #day-list button.on { background: rgba(59,91,219,.35); color: #fff; }
+  #day-list .pct { font-variant-numeric: tabular-nums; color: var(--side-dim); font-size: 12px; }
+  #day-list button.on .pct { color: #dbe3ff; }
+  .side-foot { margin-top: auto; font-size: 11px; color: var(--side-dim); padding: 0 10px; }
+
+  /* Main */
+  .page { min-width: 0; padding: 22px 32px 40px; display: flex; flex-direction: column; gap: 20px; }
+  .topbar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .topbar h1 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
+  .topbar .sub { color: var(--text-secondary); font-size: 13px; }
+  .tools { display: flex; gap: 8px; align-items: center; }
+  .btn { border: 1px solid var(--hairline); background: var(--surface-1); border-radius: 9px; height: 36px; min-width: 36px; padding: 0 10px;
+         cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--shadow); }
+  .btn:hover { border-color: var(--axis); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .datepill { font-weight: 600; padding: 0 14px; font-variant-numeric: tabular-nums; }
+
+  .card { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); min-width: 0; }
+  .card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .card-h h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .card-h .muted { font-size: 12px; }
+  .muted { color: var(--text-secondary); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: minmax(300px, 1.3fr) repeat(3, 1fr); gap: 16px; }
+  .health { display: flex; gap: 20px; align-items: center; }
+  .ring { position: relative; width: 116px; height: 116px; flex: none; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring .v { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .ring .v b { font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ring .v small { display: block; font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+  .health h3 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); font-weight: 600; }
+  .health p { margin: 0; font-size: 15px; }
+  .stat .l { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  .stat .v { font-size: 30px; font-weight: 700; margin: 6px 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .stat .d { font-size: 12px; color: var(--text-secondary); }
+  .delta { font-weight: 600; }
+  .delta.up { color: var(--good); } .delta.down { color: var(--critical); }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  /* Attention */
+  .attn-list { display: flex; flex-direction: column; gap: 10px; }
+  .attn { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 12px 14px;
+          border-radius: 10px; background: var(--bad-soft); border-left: 3px solid var(--critical); }
+  .attn.s-BLOCKED { border-left-color: var(--serious); } .attn.s-MISSING { border-left-color: var(--missing); }
+  .attn b { display: block; } .attn .note { font-size: 13px; color: var(--text-secondary); }
+  .allclear { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 10px; background: var(--good-soft); }
+
+  /* Team grid */
+  .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .member { border: 1px solid var(--hairline); border-radius: 12px; padding: 14px; background: var(--surface-2); display: flex; flex-direction: column; gap: 8px; }
+  .member .top { display: flex; gap: 10px; align-items: center; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 700;
+            background: var(--series-1-soft); color: var(--text-primary); }
+  .member .name { font-weight: 600; line-height: 1.2; }
+  .member .task { font-size: 12.5px; color: var(--text-secondary); min-height: 2.6em; }
+  .member .note { font-size: 12px; color: var(--text-secondary); border-top: 1px dashed var(--hairline); padding-top: 8px; }
+  .strip { display: flex; gap: 3px; }
+  .strip i { width: 14px; height: 14px; border-radius: 4px; display: grid; place-items: center; font-style: normal; font-size: 9px; color: #fff; line-height: 1; cursor: default; }
+  .strip i.none { background: var(--grid); }
+  .strip i.sel { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+
+  /* Status badge: icon + label, never colour alone */
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; white-space: nowrap;
+           padding: 3px 9px 3px 4px; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--hairline); }
+  .dot { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10px; color: #fff; line-height: 1; }
+  .k-COMPLETED { background: var(--good); }
+  .k-IN_PROGRESS { background: var(--warning); color: #0b0b0b !important; }
+  .k-BLOCKED { background: var(--serious); }
+  .k-FAILED { background: var(--critical); }
+  .k-MISSING { background: var(--missing); }
+
+  /* Chief */
+  .chief { display: flex; gap: 12px; align-items: center; }
+  .chief .avatar { background: linear-gradient(135deg, #3b5bdb, #257de0); color: #fff; }
+  .flow { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--text-secondary); }
+  .flow div { display: flex; gap: 8px; align-items: center; }
+  .flow span.n { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700;
+                 background: var(--surface-2); border: 1px solid var(--hairline); color: var(--text-primary); flex: none; }
+
+  /* Chart */
+  #chart svg text { fill: var(--text-secondary); font-size: 11px; }
+  #chart .line { fill: none; stroke: var(--series-1); stroke-width: 2; }
+  #chart .area { fill: var(--series-1-soft); }
+  #chart .pt { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+  #chart .xh { stroke: var(--axis); stroke-dasharray: 3 3; }
+  #tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); z-index: 10;
+         border: 1px solid var(--hairline); border-radius: 8px; padding: 7px 10px; font-size: 12px;
+         box-shadow: 0 6px 20px rgba(0,0,0,.18); display: none; max-width: 280px; }
+
+  /* Ledger */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .search { flex: 1 1 220px; height: 36px; border: 1px solid var(--hairline); border-radius: 9px; padding: 0 12px; background: var(--surface-2); }
+  select { height: 36px; border: 1px solid var(--hairline); border-radius: 9px; padding: 0 10px; background: var(--surface-2); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--hairline); background: var(--surface-2); border-radius: 999px; padding: 4px 11px; font-size: 12px; cursor: pointer; }
+  .chip.on { background: var(--text-primary); color: var(--surface-1); border-color: transparent; }
+  .scroll { max-height: 460px; overflow: auto; border: 1px solid var(--hairline); border-radius: 10px; }
+  table { width: 100%; min-width: 760px; border-collapse: collapse; }
+  th { position: sticky; top: 0; background: var(--surface-2); text-align: left; font-weight: 600; color: var(--text-secondary);
+       font-size: 12px; padding: 9px 12px; border-bottom: 1px solid var(--hairline); z-index: 1; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: var(--surface-2); }
+  td.note { color: var(--text-secondary); font-size: 12.5px; }
+  .count { font-size: 12px; color: var(--text-secondary); margin-left: auto; }
+  footer { color: var(--text-secondary); font-size: 12px; }
+
+  @media (max-width: 1200px) { .hero { grid-template-columns: 1fr 1fr 1fr; } .health { grid-column: 1 / -1; } .cols { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) {
+    body { grid-template-columns: 1fr; }
+    aside { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px; gap: 12px; }
+    nav, .side-days, .side-foot { display: none; }
+    .page { padding: 18px 16px 32px; }
+    .hero { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo" id="logo">AI</div><div><b id="company">AI Agency</b><span>Command center</span></div></div>
+  <nav>
+    <a href="#overview" class="on"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>Overview</a>
+    <a href="#team"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="5" r="2.5"/><circle cx="11.5" cy="6" r="2"/><path d="M1 14c0-2.5 2-4.5 4.5-4.5S10 11.5 10 14zM10.5 14c0-1.2-.3-2.3-.9-3.2.6-.4 1.2-.6 1.9-.6 2 0 3.5 1.6 3.5 3.8z"/></svg>Team</a>
+    <a href="#trend"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12l4-4 3 3 6-7"/></svg>Trend</a>
+    <a href="#ledger"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="1" y="7" width="14" height="2" rx="1"/><rect x="1" y="12" width="14" height="2" rx="1"/></svg>Ledger</a>
+  </nav>
+  <div class="side-days"><div class="side-h">Daily cycles</div><div id="day-list"></div></div>
+  <div class="side-foot" id="source"></div>
+</aside>
+
+<div class="page">
+  <div class="topbar" id="overview">
+    <div>
+      <h1 id="greeting">Daily brief</h1>
+      <div class="sub">Reports audited by the Chief of Staff · <span id="updated"></span></div>
+    </div>
+    <div class="tools">
+      <button class="btn" id="prev" aria-label="Previous day">‹</button>
+      <span class="btn datepill" id="date-pill">–</span>
+      <button class="btn" id="next" aria-label="Next day">›</button>
+      <button class="btn" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="card health">
+      <div class="ring" id="ring"></div>
+      <div><h3>Team health</h3><p id="summary">–</p></div>
+    </div>
+    <div class="card stat"><div class="l">Reported</div><div class="v" id="k-reported">–</div><div class="d" id="d-reported">reports received by the Chief</div></div>
+    <div class="card stat"><div class="l">Need attention</div><div class="v" id="k-attn">–</div><div class="d" id="d-attn">blocked, failed or missing</div></div>
+    <div class="card stat"><div class="l">Days on record</div><div class="v" id="k-days">–</div><div class="d" id="d-days">daily cycles in the ledger</div></div>
+  </section>
+
+  <div class="cols">
+    <div class="stack">
+      <section class="card">
+        <div class="card-h"><h2>Needs your attention</h2><span class="muted" id="attn-count"></span></div>
+        <div class="attn-list" id="attn-list"></div>
+      </section>
+      <section class="card" id="team">
+        <div class="card-h"><h2>Team · what each employee did</h2><span class="muted">last 14 days per employee</span></div>
+        <div class="team" id="team-grid"></div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="card" id="trend">
+        <div class="card-h"><h2>Completion rate by day</h2><span class="muted" id="trend-avg"></span></div>
+        <div id="chart"></div>
+      </section>
+      <section class="card">
+        <div class="card-h"><h2>Chief of Staff</h2></div>
+        <div class="chief" id="chief"></div>
+        <div class="flow">
+          <div><span class="n">1</span>Each employee files a report of its work</div>
+          <div><span class="n">2</span>The Chief verifies every output and notes issues</div>
+          <div><span class="n">3</span>You get the brief: sheet, email and this page</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" id="ledger">
+    <div class="card-h"><h2>Full ledger</h2></div>
+    <div class="filters">
+      <input class="search" id="q" type="search" placeholder="Search tasks, notes, employees…" aria-label="Search ledger">
+      <select id="f-agent" aria-label="Employee"><option value="">All employees</option></select>
+      <div class="chips" id="chips"></div>
+      <span class="count" id="h-count"></span>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Timestamp</th><th>Employee</th><th>Task performed</th><th>Status</th><th>Chief note</th></tr></thead>
+      <tbody id="hist-body"></tbody></table></div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+<div id="tip"></div>
+
+<script>
+// Data embedded by automation/dashboard.py. If LIVE_CSV_URL is set (a Google Sheet
+// published as CSV), the page loads fresh data from the sheet instead.
+const EMBEDDED = /*__DATA__*/{"company":"AI Agency","generated_at":"","rows":[]}/*__END__*/;
+const LIVE_CSV_URL = /*__LIVE__*/""/*__END__*/;
+
+const ICON = { COMPLETED: "✓", IN_PROGRESS: "…", BLOCKED: "!", FAILED: "✕", MISSING: "?" };
+const LABEL = { COMPLETED: "Completed", IN_PROGRESS: "In progress", BLOCKED: "Blocked", FAILED: "Failed", MISSING: "Missing" };
+const BAD = ["BLOCKED", "FAILED", "MISSING"];
+const CHIEF = "Chief of Staff";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtTs = t => String(t ?? "").replace("T", " ").slice(0, 16);
+const dot = s => `<span class="dot k-${esc(s)}" aria-hidden="true">${ICON[s] || "?"}</span>`;
+const badge = s => `<span class="badge">${dot(s)}${LABEL[s] || esc(s)}</span>`;
+const initials = n => String(n).split(/[\s/]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const niceDate = d => { if (!d) return "–"; const x = new Date(d + "T12:00:00"); return isNaN(x) ? d : x.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }); };
+
+// Theme: follows the OS unless the viewer picks one.
+const root = document.documentElement;
+const setTheme = t => { root.dataset.theme = t; try { localStorage.setItem("dash-theme", t); } catch (e) {} };
+let saved = null; try { saved = localStorage.getItem("dash-theme"); } catch (e) {}
+root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+$("theme").onclick = () => { setTheme(root.dataset.theme === "dark" ? "light" : "dark"); renderChart(); };
+
+function parseCSV(text) {
+  const out = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(f); out.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); out.push(row); }
+  return out.filter(r => r.length > 1);
+}
+function rowsFromCSV(text) {
+  const [h, ...rest] = parseCSV(text);
+  const ix = n => h.indexOf(n);
+  return rest.map(r => ({
+    timestamp: r[ix("Timestamp")], agent: r[ix("Agent Name")], task: r[ix("Task Performed")],
+    status: r[ix("Output Status")], report_date: r[ix("Report Date")] || (r[ix("Timestamp")] || "").slice(0, 10),
+    chief_note: ix("Chief Note") >= 0 ? r[ix("Chief Note")] : "", artifact: ix("Artifact") >= 0 ? r[ix("Artifact")] : ""
+  }));
+}
+
+let DATA = EMBEDDED, days = [], current = null, statusFilter = "";
+
+function dayStats(d) {
+  const w = DATA.rows.filter(r => r.report_date === d && r.agent !== CHIEF);
+  const done = w.filter(r => r.status === "COMPLETED").length;
+  return { w, n: w.length, done, attn: w.filter(r => BAD.includes(r.status)).length,
+           reported: w.filter(r => r.status !== "MISSING").length, pct: w.length ? 100 * done / w.length : null };
+}
+function delta(now, before, goodWhenUp, unit = "") {
+  if (before == null || now == null) return "";
+  const dv = Math.round(now - before);
+  if (!dv) return `<span class="delta">no change</span> vs previous day`;
+  const good = goodWhenUp ? dv > 0 : dv < 0;
+  return `<span class="delta ${good ? "up" : "down"}">${dv > 0 ? "▲" : "▼"} ${Math.abs(dv)}${unit}</span> vs previous day`;
+}
+
+function ring(pct) {
+  const r = 50, c = 2 * Math.PI * r, v = pct == null ? 0 : pct;
+  const col = pct == null ? "var(--grid)" : v >= 85 ? "var(--good)" : v >= 60 ? "var(--warning)" : "var(--critical)";
+  $("ring").innerHTML = `<svg viewBox="0 0 116 116" width="116" height="116" aria-hidden="true">
+      <circle cx="58" cy="58" r="${r}" fill="none" stroke="var(--grid)" stroke-width="10"/>
+      <circle cx="58" cy="58" r="${r}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round"
+        stroke-dasharray="${c * v / 100} ${c}"/></svg>
+    <div class="v"><div><b>${pct == null ? "–" : Math.round(pct) + "%"}</b><small>completed</small></div></div>`;
+}
+
+function render(day) {
+  current = day;
+  const i = days.indexOf(day), s = dayStats(day), prev = i >= 0 && i + 1 < days.length ? dayStats(days[i + 1]) : null;
+  $("date-pill").textContent = niceDate(day);
+  $("prev").disabled = i < 0 || i >= days.length - 1;
+  $("next").disabled = i <= 0;
+  document.querySelectorAll("#day-list button").forEach(b => b.classList.toggle("on", b.dataset.d === day));
+
+  ring(s.pct);
+  $("summary").innerHTML = !s.n ? "No reports for this day yet." :
+    `<b>${s.done} of ${s.n}</b> employees delivered verified work.` +
+    (s.attn ? ` <b>${s.attn}</b> need${s.attn === 1 ? "s" : ""} your attention.` : " Nothing needs your attention.");
+  $("k-reported").textContent = s.n ? `${s.reported}/${s.n}` : "–";
+  $("d-reported").innerHTML = delta(s.reported, prev && prev.reported, true) || "reports received by the Chief";
+  $("k-attn").textContent = s.n ? s.attn : "–";
+  $("d-attn").innerHTML = delta(s.attn, prev && prev.attn, false) || "blocked, failed or missing";
+
+  const issues = s.w.filter(r => BAD.includes(r.status));
+  $("attn-count").textContent = issues.length ? `${issues.length} item${issues.length > 1 ? "s" : ""}` : "";
+  $("attn-list").innerHTML = !s.n ? '<span class="muted">No reports for this day.</span>' : issues.length
+    ? issues.map(r => `<div class="attn s-${esc(r.status)}">${dot(r.status)}<div><b>${esc(r.agent)}</b>
+        <div class="note">${esc(r.chief_note || r.task)}</div></div>${badge(r.status)}</div>`).join("")
+    : `<div class="allclear">${dot("COMPLETED")}<div><b>All clear</b><div class="muted">Every employee delivered verified work.</div></div></div>`;
+
+  const recent = days.slice(0, 14).reverse();
+  $("team-grid").innerHTML = s.w.map(r => {
+    const strip = recent.map(d => {
+      const x = DATA.rows.find(y => y.report_date === d && y.agent === r.agent);
+      const t = `${d} · ${x ? (LABEL[x.status] || x.status) : "No report"}`;
+      return x ? `<i class="k-${esc(x.status)}${d === day ? " sel" : ""}" title="${esc(t)}" aria-label="${esc(t)}">${ICON[x.status] || "?"}</i>`
+               : `<i class="none${d === day ? " sel" : ""}" title="${esc(t)}" aria-label="${esc(t)}"></i>`;
+    }).join("");
+    return `<div class="member"><div class="top"><div class="avatar">${esc(initials(r.agent))}</div>
+        <div style="flex:1;min-width:0"><div class="name">${esc(r.agent)}</div></div>${badge(r.status)}</div>
+      <div class="task">${esc(r.task)}</div><div class="strip">${strip}</div>
+      ${r.chief_note ? `<div class="note">Chief: ${esc(r.chief_note)}</div>` : ""}</div>`;
+  }).join("") || '<span class="muted">No reports for this day yet.</span>';
+
+  const chief = DATA.rows.find(r => r.report_date === day && r.agent === CHIEF);
+  $("chief").innerHTML = `<div class="avatar">CS</div><div style="flex:1"><b>Chief of Staff</b>
+    <div class="muted" style="font-size:12.5px">${esc(chief ? chief.chief_note || chief.task : "Audits every employee daily")}</div></div>
+    ${chief ? badge(chief.status) : ""}`;
+  renderChart();
+}
+
+function renderHistory() {
+  const a = $("f-agent").value, q = $("q").value.trim().toLowerCase();
+  const rows = DATA.rows.filter(r => (!a || r.agent === a) && (!statusFilter || r.status === statusFilter) &&
+      (!q || [r.agent, r.task, r.chief_note, r.report_date].join(" ").toLowerCase().includes(q)))
+    .sort((x, y) => (y.report_date + y.timestamp).localeCompare(x.report_date + x.timestamp));
+  $("h-count").textContent = `${rows.length} of ${DATA.rows.length} rows`;
+  $("hist-body").innerHTML = rows.map(r => `<tr><td style="white-space:nowrap" class="muted">${esc(fmtTs(r.timestamp))}</td>
+    <td style="white-space:nowrap"><b>${esc(r.agent)}</b></td><td>${esc(r.task)}</td><td>${badge(r.status)}</td>
+    <td class="note">${esc(r.chief_note)}</td></tr>`).join("")
+    || '<tr><td colspan="5" class="muted">No rows match.</td></tr>';
+}
+
+function renderChart() {
+  const pts = days.slice(0, 14).reverse().map(d => ({ d, ...dayStats(d) })).filter(p => p.n);
+  if (!pts.length) { $("chart").innerHTML = '<p class="muted">No data yet.</p>'; $("trend-avg").textContent = ""; return; }
+  const avg = pts.reduce((a, p) => a + p.pct, 0) / pts.length;
+  $("trend-avg").textContent = `${pts.length}-day average ${Math.round(avg)}%`;
+  const W = Math.max(280, $("chart").clientWidth || 420), H = 220, L = 36, B = 26, T = 12, R = 12, pw = W - L - R, ph = H - T - B;
+  const x = i => L + (pts.length === 1 ? pw / 2 : i * pw / (pts.length - 1));
+  const y = v => T + ph - (v / 100) * ph;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block;max-width:100%" role="img" aria-label="Completion rate by day, line chart">`;
+  [0, 50, 100].forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${v ? "grid" : "axis"})"/>
+    <text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`);
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${x(i)},${y(p.pct)}`).join(" ");
+  s += `<path class="area" d="${line} L${x(pts.length - 1)},${y(0)} L${x(0)},${y(0)} Z"/><path class="line" d="${line}"/>`;
+  s += `<line class="xh" id="xh" y1="${T}" y2="${T + ph}" style="display:none"/>`;
+  const every = Math.ceil(pts.length / 7);
+  pts.forEach((p, i) => {
+    s += `<circle class="pt" cx="${x(i)}" cy="${y(p.pct)}" r="${p.d === current ? 6 : 4}"/>`;
+    if (i % every === 0 || i === pts.length - 1) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${p.d.slice(5)}</text>`;
+  });
+  s += `<rect id="hit" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent" style="cursor:pointer"/>`;
+  $("chart").innerHTML = s + "</svg>";
+  const svg = $("chart").querySelector("svg"), tip = $("tip"), xh = $("xh");
+  const nearest = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    let best = 0; pts.forEach((p, i) => { if (Math.abs(x(i) - px) < Math.abs(x(best) - px)) best = i; }); return best; };
+  $("hit").addEventListener("mousemove", e => {
+    const i = nearest(e), p = pts[i];
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.display = "";
+    tip.innerHTML = `<b>${niceDate(p.d)}</b><br>${Math.round(p.pct)}% completed (${p.done} of ${p.n})` + (p.attn ? `<br>${p.attn} need attention` : "");
+    tip.style.display = "block"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px";
+  });
+  $("hit").addEventListener("mouseleave", () => { tip.style.display = "none"; xh.style.display = "none"; });
+  $("hit").addEventListener("click", e => render(pts[nearest(e)].d));
+}
+
+function init(sourceNote) {
+  const name = DATA.company || "AI Agency";
+  $("company").textContent = name; $("logo").textContent = initials(name).slice(0, 2) || "AI";
+  document.title = name + " – Command Center";
+  $("updated").textContent = DATA.generated_at ? "updated " + DATA.generated_at.replace("T", " ").slice(0, 16) : "";
+  days = [...new Set(DATA.rows.map(r => r.report_date))].filter(Boolean).sort().reverse();
+  $("k-days").textContent = days.length || "–";
+  $("d-days").textContent = days.length ? `since ${niceDate(days[days.length - 1])}` : "daily cycles in the ledger";
+  $("day-list").innerHTML = days.map(d => { const p = dayStats(d).pct;
+    return `<button data-d="${esc(d)}"><span>${esc(niceDate(d))}</span><span class="pct">${p == null ? "–" : Math.round(p) + "%"}</span></button>`; }).join("");
+  $("day-list").querySelectorAll("button").forEach(b => b.onclick = () => render(b.dataset.d));
+  const agents = [...new Set(DATA.rows.map(r => r.agent))];
+  $("f-agent").innerHTML = '<option value="">All employees</option>' + agents.map(a => `<option>${esc(a)}</option>`).join("");
+  $("chips").innerHTML = [["", "All"], ...Object.entries(LABEL)].map(([k, v]) =>
+    `<button class="chip${k === statusFilter ? " on" : ""}" data-s="${k}">${v}</button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    statusFilter = c.dataset.s; $("chips").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); renderHistory(); });
+  render(days[0]); renderHistory();
+  $("source").textContent = sourceNote; $("foot").textContent = sourceNote;
+}
+$("prev").onclick = () => { const i = days.indexOf(current); if (i < days.length - 1) render(days[i + 1]); };
+$("next").onclick = () => { const i = days.indexOf(current); if (i > 0) render(days[i - 1]); };
+$("f-agent").addEventListener("change", renderHistory);
+$("q").addEventListener("input", renderHistory);
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => days.length && renderChart(), 120); });
+
+// Highlight the nav link for the section in view.
+const links = [...document.querySelectorAll("nav a")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+  links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
+
+if (LIVE_CSV_URL) {
+  fetch(LIVE_CSV_URL).then(r => r.text()).then(t => {
+    DATA = { ...EMBEDDED, rows: rowsFromCSV(t), generated_at: new Date().toISOString().slice(0, 16) };
+    init("Live data from the Google Sheet ledger.");
+  }).catch(() => init("Could not reach the Google Sheet; showing the last saved copy."));
+} else {
+  init("Data from the local ledger, rebuilt by the Chief of Staff on each run.");
+}
+</script>
+</body>
+</html>
