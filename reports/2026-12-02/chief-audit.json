@@ -1,0 +1,101 @@
+{
+  "company": "OpenConstructionERP AI Marketing Agency",
+  "report_date": "2026-12-02",
+  "generated_at": "2026-12-02T16:03:21+04:00",
+  "workers": 7,
+  "agents_logged": 8,
+  "counts": {
+    "COMPLETED": 7
+  },
+  "completion_rate": 100.0,
+  "rows": [
+    {
+      "report_date": "2026-12-02",
+      "timestamp": "2026-12-02T15:44:23+04:00",
+      "agent_id": "gtm-engineer",
+      "agent": "GTM Engineer",
+      "task": "Competitor and buyer research; daily market brief",
+      "status": "COMPLETED",
+      "artifact": "outputs/gtm-engineer/2026-12-02-market-brief.md",
+      "summary": "Produced a cited market brief: a verified OpenConstructionERP fact snapshot, a competitor table (Procore, Bluebeam, OpenProject BIM, Odoo) with public pricing models, RICS-backed buyer adoption barriers, and three positioning hypotheses. Conflicting public figures (version, language and cost-item counts) are flagged rather than resolved.",
+      "chief_note": "Verified"
+    },
+    {
+      "report_date": "2026-12-02",
+      "timestamp": "2026-12-02T15:46:30+04:00",
+      "agent_id": "seo-aeo",
+      "agent": "SEO/AEO Specialist",
+      "task": "Keyword research; SEO article and answer-engine FAQ",
+      "status": "COMPLETED",
+      "artifact": "outputs/seo-aeo/2026-12-02-seo-report.md",
+      "summary": "Produced SERP-based keyword research for 6 target queries (no volume data; noted as not found), a ~400-word draft article on open-source construction estimating, and an 8-question cited FAQ for FAQPage schema. Key finding: OCERP ranks mainly via PyPI and directories, with conflicting figures.",
+      "chief_note": "Verified"
+    },
+    {
+      "report_date": "2026-12-02",
+      "timestamp": "2026-12-02T15:48:30+04:00",
+      "agent_id": "web-dev",
+      "agent": "Web Developer",
+      "task": "Read-only website and docs audit; issue list",
+      "status": "COMPLETED",
+      "artifact": "outputs/web-dev/2026-12-02-site-audit.md",
+      "summary": "Read-only audit of the OpenConstructionERP README, website, docs, download and install-help pages, with 20 cited issues ranked by priority. Top issues: the homepage installer URL (/install.sh) returns 404, the download page serves v19.4.0 while v20.6.2 is current, the docs are labelled v19.3.0, the pip command is wrong, and module and language counts differ across pages.",
+      "chief_note": "Verified"
+    },
+    {
+      "report_date": "2026-12-02",
+      "timestamp": "2026-12-02T15:54:16+04:00",
+      "agent_id": "social-media",
+      "agent": "Social Media Manager",
+      "task": "LinkedIn post drafts and weekly content calendar",
+      "status": "COMPLETED",
+      "artifact": "outputs/social-media/2026-12-02-posts.md",
+      "summary": "Drafted four LinkedIn posts (what it is, quick install, standards question, AI with a human in the loop) and a 7 to 13 Dec 2026 content calendar for OpenConstructionERP. Every claim is tied to the public GitHub repo or README, and figures that conflict between sources (language count, module count) are flagged and left out of the copy.",
+      "chief_note": "Verified"
+    },
+    {
+      "report_date": "2026-12-02",
+      "timestamp": "2026-12-02T15:55:40+04:00",
+      "agent_id": "ad-manager",
+      "agent": "Ad Manager",
+      "task": "Campaign plan, draft ads and budget proposal (no spending)",
+      "status": "COMPLETED",
+      "artifact": "outputs/ad-manager/2026-12-02-campaign-plan.md",
+      "summary": "Produced a sourced paid-media plan for OpenConstructionERP: Google Search and LinkedIn channel plan optimising to demo starts, a draft responsive search ad (10 headlines, 4 descriptions) and 3 LinkedIn single image ads checked against the platforms' published character limits, and a hypothetical 50/40/10 test-budget split. No spend, no accounts touched; CPC and conversion benchmarks marked not found.",
+      "chief_note": "Verified"
+    },
+    {
+      "report_date": "2026-12-02",
+      "timestamp": "2026-12-02T15:58:08+04:00",
+      "agent_id": "customer-satisfaction",
+      "agent": "Customer Satisfaction",
+      "task": "FAQ updates and replies to synthetic customer enquiries",
+      "status": "COMPLETED",
+      "artifact": "outputs/customer-satisfaction/2026-12-02-support.md",
+      "summary": "Drafted 10 source-cited FAQ entries (install, pip fallback, database, Intel Mac, unsigned installers, current version v20.6.2, licensing, support channels, contributions) and four draft replies to synthetic enquiries, plus a table of conflicting README/website figures held back from the FAQ.",
+      "chief_note": "Verified"
+    },
+    {
+      "report_date": "2026-12-02",
+      "timestamp": "2026-12-02T16:00:46+04:00",
+      "agent_id": "sales",
+      "agent": "Sales Rep",
+      "task": "Company-level prospect list and outreach drafts (not sent)",
+      "status": "COMPLETED",
+      "artifact": "outputs/sales/2026-12-02-prospects.md",
+      "summary": "Produced a cited prospect list of 8 organisations (UK QS consultancies and a public-sector QS team, a German contractor and research partners, an Italian IFC research group, SCSI, OSArch), each with the qualification tests it passed and failed and its evidence, plus 3 tailored outreach drafts and a follow-up. Nothing was sent; no named contacts were collected.",
+      "chief_note": "Verified"
+    },
+    {
+      "report_date": "2026-12-02",
+      "timestamp": "2026-12-02T16:03:21+04:00",
+      "agent_id": "chief-of-staff",
+      "agent": "Chief of Staff",
+      "task": "Daily audit of all employees; ledger update; boss brief",
+      "status": "COMPLETED",
+      "artifact": "reports/2026-12-02/chief-audit.json",
+      "summary": "Audited 7 employees: 7 completed",
+      "chief_note": "Audit finished"
+    }
+  ]
+}

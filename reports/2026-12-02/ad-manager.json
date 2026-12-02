@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-02T15:55:40+04:00",
+  "agent_id": "ad-manager",
+  "agent": "Ad Manager",
+  "task": "Campaign plan, draft ads and budget proposal (no spending)",
+  "status": "COMPLETED",
+  "artifact": "outputs/ad-manager/2026-12-02-campaign-plan.md",
+  "summary": "Produced a sourced paid-media plan for OpenConstructionERP: Google Search and LinkedIn channel plan optimising to demo starts, a draft responsive search ad (10 headlines, 4 descriptions) and 3 LinkedIn single image ads checked against the platforms' published character limits, and a hypothetical 50/40/10 test-budget split. No spend, no accounts touched; CPC and conversion benchmarks marked not found.",
+  "next_action": "Get client sign-off on budget, geography and tracking access, then prepare a UTM and conversion-tracking plan and a build sheet (no account changes) for the approved channels."
+}

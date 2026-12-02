@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-02T15:46:30+04:00", "agent_id": "seo-aeo", "agent": "SEO/AEO Specialist",
+ "task": "Keyword research; SEO article and answer-engine FAQ", "status": "COMPLETED", "artifact": "outputs/seo-aeo/2026-12-02-seo-report.md",
+ "summary": "Produced SERP-based keyword research for 6 target queries (no volume data; noted as not found), a ~400-word draft article on open-source construction estimating, and an 8-question cited FAQ for FAQPage schema. Key finding: OCERP ranks mainly via PyPI and directories, with conflicting figures.",
+ "next_action": "Draft a canonical fact sheet page (version, cost item count, languages) and landing pages for 'open source IFC quantity takeoff' and 'GAEB XML export free BOQ', then get keyword volumes once a tool is approved."}

@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-02T15:48:30+04:00",
+  "agent_id": "web-dev",
+  "agent": "Web Developer",
+  "task": "Read-only website and docs audit; issue list",
+  "status": "COMPLETED",
+  "artifact": "outputs/web-dev/2026-12-02-site-audit.md",
+  "summary": "Read-only audit of the OpenConstructionERP README, website, docs, download and install-help pages, with 20 cited issues ranked by priority. Top issues: the homepage installer URL (/install.sh) returns 404, the download page serves v19.4.0 while v20.6.2 is current, the docs are labelled v19.3.0, the pip command is wrong, and module and language counts differ across pages.",
+  "next_action": "Manually check the issues that depend on JavaScript and the summary-only ones (cookie banner, meta tags, download dialog) in a real browser, then draft suggested copy and command fixes as a change brief for the client to review."
+}

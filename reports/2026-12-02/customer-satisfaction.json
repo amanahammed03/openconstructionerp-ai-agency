@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-02T15:58:08+04:00",
+  "agent_id": "customer-satisfaction",
+  "agent": "Customer Satisfaction",
+  "task": "FAQ updates and replies to synthetic customer enquiries",
+  "status": "COMPLETED",
+  "artifact": "outputs/customer-satisfaction/2026-12-02-support.md",
+  "summary": "Drafted 10 source-cited FAQ entries (install, pip fallback, database, Intel Mac, unsigned installers, current version v20.6.2, licensing, support channels, contributions) and four draft replies to synthetic enquiries, plus a table of conflicting README/website figures held back from the FAQ.",
+  "next_action": "Have a human review and approve the drafts, then get the conflicting module/language counts and the stale README release figure confirmed before anything is published."
+}

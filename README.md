@@ -43,8 +43,10 @@ Edit `config/agents.json` to change names, tasks or add/remove employees.
 
 ## How the reporting works
 
-1. Each employee finishes its routine and writes `reports/<date>/<employee-id>.json`
-   (format in `docs/employee-reporting-contract.md`).
+1. `automation/employee_runner.py` (08:30 on weekdays) runs each employee once with
+   Claude Code (`claude -p`), using its kit in `agency/<id>/` as the role reference.
+   The employee researches public sources, saves a draft to `outputs/<id>/` and writes
+   `reports/<date>/<employee-id>.json` (format in `docs/employee-reporting-contract.md`).
 2. `automation/chief_audit.py` reads every report and **verifies** it: the output
    file must exist, be from today and contain real work. A report that says
    COMPLETED without a real file is marked FAILED; an employee with no report is MISSING.
@@ -97,8 +99,14 @@ present it as real agent output.
 ## Real daily run
 
 ```bash
-python automation/daily_runner.py
+python automation/employee_runner.py     # the 7 employees do their work (~2 min each)
+python automation/daily_runner.py        # Chief audit, ledger, dashboard, Sheet, email
 ```
+
+Both are scheduled on this PC in Windows Task Scheduler: **AI Agency Employees**
+(weekdays 08:30, `schedulerun_employees.bat`) and **AI Agency Daily Run** (weekdays
+10:30, `schedulerun_daily.bat`, which also pushes the dashboard to GitHub Pages).
+Claude Code must stay signed in (`claude auth status`).
 
 Schedule it **after** the employees' routines finish (e.g. 10:30):
 - **Windows**: Task Scheduler → Create Task → Daily 10:30 → Action: `scheduler\run_daily.bat`,

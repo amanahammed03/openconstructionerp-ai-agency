@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-02T16:00:46+04:00",
+  "agent_id": "sales",
+  "agent": "Sales Rep",
+  "task": "Company-level prospect list and outreach drafts (not sent)",
+  "status": "COMPLETED",
+  "artifact": "outputs/sales/2026-12-02-prospects.md",
+  "summary": "Produced a cited prospect list of 8 organisations (UK QS consultancies and a public-sector QS team, a German contractor and research partners, an Italian IFC research group, SCSI, OSArch), each with the qualification tests it passed and failed and its evidence, plus 3 tailored outreach drafts and a follow-up. Nothing was sent; no named contacts were collected.",
+  "next_action": "With member approval, find public role inboxes for the top 3 prospects (Pick Everard, LIST, Politecnico di Milano), verify the 'per extract' quotes against the full pages, and run a Brazil sweep for SINAPI-using contractors."
+}

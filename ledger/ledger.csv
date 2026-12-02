@@ -1,0 +1,9 @@
+Timestamp,Agent Name,Task Performed,Output Status,Report Date,Artifact,Chief Note
+2026-12-02T15:44:23+04:00,GTM Engineer,Competitor and buyer research; daily market brief,COMPLETED,2026-12-02,outputs/gtm-engineer/2026-12-02-market-brief.md,Verified
+2026-12-02T15:46:30+04:00,SEO/AEO Specialist,Keyword research; SEO article and answer-engine FAQ,COMPLETED,2026-12-02,outputs/seo-aeo/2026-12-02-seo-report.md,Verified
+2026-12-02T15:48:30+04:00,Web Developer,Read-only website and docs audit; issue list,COMPLETED,2026-12-02,outputs/web-dev/2026-12-02-site-audit.md,Verified
+2026-12-02T15:54:16+04:00,Social Media Manager,LinkedIn post drafts and weekly content calendar,COMPLETED,2026-12-02,outputs/social-media/2026-12-02-posts.md,Verified
+2026-12-02T15:55:40+04:00,Ad Manager,"Campaign plan, draft ads and budget proposal (no spending)",COMPLETED,2026-12-02,outputs/ad-manager/2026-12-02-campaign-plan.md,Verified
+2026-12-02T15:58:08+04:00,Customer Satisfaction,FAQ updates and replies to synthetic customer enquiries,COMPLETED,2026-12-02,outputs/customer-satisfaction/2026-12-02-support.md,Verified
+2026-12-02T16:00:46+04:00,Sales Rep,Company-level prospect list and outreach drafts (not sent),COMPLETED,2026-12-02,outputs/sales/2026-12-02-prospects.md,Verified
+2026-12-02T16:03:21+04:00,Chief of Staff,Daily audit of all employees; ledger update; boss brief,COMPLETED,2026-12-02,reports/2026-12-02/chief-audit.json,Audit finished

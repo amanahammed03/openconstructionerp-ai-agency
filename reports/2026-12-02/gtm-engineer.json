@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-02T15:44:23+04:00",
+  "agent_id": "gtm-engineer",
+  "agent": "GTM Engineer",
+  "task": "Competitor and buyer research; daily market brief",
+  "status": "COMPLETED",
+  "artifact": "outputs/gtm-engineer/2026-12-02-market-brief.md",
+  "summary": "Produced a cited market brief: a verified OpenConstructionERP fact snapshot, a competitor table (Procore, Bluebeam, OpenProject BIM, Odoo) with public pricing models, RICS-backed buyer adoption barriers, and three positioning hypotheses. Conflicting public figures (version, language and cost-item counts) are flagged rather than resolved.",
+  "next_action": "Confirm the current release and date from GitHub Releases/PyPI for a canonical fact sheet, research RIB/CostX/Autodesk estimating pricing, and draft three ICP one-pagers."
+}
