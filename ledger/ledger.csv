@@ -15,3 +15,11 @@ Timestamp,Agent Name,Task Performed,Output Status,Report Date,Artifact,Chief Not
 2026-12-04T13:34:25+04:00,Customer Satisfaction,FAQ updates and replies to synthetic customer enquiries,MISSING,2026-12-04,,No report received from this employee today
 2026-12-04T13:34:25+04:00,Sales Rep,Company-level prospect list and outreach drafts (not sent),MISSING,2026-12-04,,No report received from this employee today
 2026-12-04T13:34:25+04:00,Chief of Staff,Daily audit of all employees; ledger update; boss brief,COMPLETED,2026-12-04,reports/2026-12-04/chief-audit.json,Audit finished
+2026-12-10T23:58:20+04:00,GTM Engineer,Competitor and buyer research; daily market brief,MISSING,2026-12-10,,No report received from this employee today
+2026-12-10T23:58:20+04:00,SEO/AEO Specialist,Keyword research; SEO article and answer-engine FAQ,MISSING,2026-12-10,,No report received from this employee today
+2026-12-10T23:58:20+04:00,Web Developer,Read-only website and docs audit; issue list,MISSING,2026-12-10,,No report received from this employee today
+2026-12-10T23:58:20+04:00,Social Media Manager,LinkedIn post drafts and weekly content calendar,MISSING,2026-12-10,,No report received from this employee today
+2026-12-10T23:58:20+04:00,Ad Manager,"Campaign plan, draft ads and budget proposal (no spending)",MISSING,2026-12-10,,No report received from this employee today
+2026-12-10T23:58:20+04:00,Customer Satisfaction,FAQ updates and replies to synthetic customer enquiries,MISSING,2026-12-10,,No report received from this employee today
+2026-12-10T23:58:20+04:00,Sales Rep,Company-level prospect list and outreach drafts (not sent),MISSING,2026-12-10,,No report received from this employee today
+2026-12-10T23:58:20+04:00,Chief of Staff,Daily audit of all employees; ledger update; boss brief,COMPLETED,2026-12-10,reports/2026-12-10/chief-audit.json,Audit finished

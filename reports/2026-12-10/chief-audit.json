@@ -1,0 +1,101 @@
+{
+  "company": "OpenConstructionERP AI Marketing Agency",
+  "report_date": "2026-12-10",
+  "generated_at": "2026-12-10T23:58:20+04:00",
+  "workers": 7,
+  "agents_logged": 8,
+  "counts": {
+    "MISSING": 7
+  },
+  "completion_rate": 0.0,
+  "rows": [
+    {
+      "report_date": "2026-12-10",
+      "timestamp": "2026-12-10T23:58:20+04:00",
+      "agent_id": "gtm-engineer",
+      "agent": "GTM Engineer",
+      "task": "Competitor and buyer research; daily market brief",
+      "status": "MISSING",
+      "artifact": "",
+      "summary": "",
+      "chief_note": "No report received from this employee today"
+    },
+    {
+      "report_date": "2026-12-10",
+      "timestamp": "2026-12-10T23:58:20+04:00",
+      "agent_id": "seo-aeo",
+      "agent": "SEO/AEO Specialist",
+      "task": "Keyword research; SEO article and answer-engine FAQ",
+      "status": "MISSING",
+      "artifact": "",
+      "summary": "",
+      "chief_note": "No report received from this employee today"
+    },
+    {
+      "report_date": "2026-12-10",
+      "timestamp": "2026-12-10T23:58:20+04:00",
+      "agent_id": "web-dev",
+      "agent": "Web Developer",
+      "task": "Read-only website and docs audit; issue list",
+      "status": "MISSING",
+      "artifact": "",
+      "summary": "",
+      "chief_note": "No report received from this employee today"
+    },
+    {
+      "report_date": "2026-12-10",
+      "timestamp": "2026-12-10T23:58:20+04:00",
+      "agent_id": "social-media",
+      "agent": "Social Media Manager",
+      "task": "LinkedIn post drafts and weekly content calendar",
+      "status": "MISSING",
+      "artifact": "",
+      "summary": "",
+      "chief_note": "No report received from this employee today"
+    },
+    {
+      "report_date": "2026-12-10",
+      "timestamp": "2026-12-10T23:58:20+04:00",
+      "agent_id": "ad-manager",
+      "agent": "Ad Manager",
+      "task": "Campaign plan, draft ads and budget proposal (no spending)",
+      "status": "MISSING",
+      "artifact": "",
+      "summary": "",
+      "chief_note": "No report received from this employee today"
+    },
+    {
+      "report_date": "2026-12-10",
+      "timestamp": "2026-12-10T23:58:20+04:00",
+      "agent_id": "customer-satisfaction",
+      "agent": "Customer Satisfaction",
+      "task": "FAQ updates and replies to synthetic customer enquiries",
+      "status": "MISSING",
+      "artifact": "",
+      "summary": "",
+      "chief_note": "No report received from this employee today"
+    },
+    {
+      "report_date": "2026-12-10",
+      "timestamp": "2026-12-10T23:58:20+04:00",
+      "agent_id": "sales",
+      "agent": "Sales Rep",
+      "task": "Company-level prospect list and outreach drafts (not sent)",
+      "status": "MISSING",
+      "artifact": "",
+      "summary": "",
+      "chief_note": "No report received from this employee today"
+    },
+    {
+      "report_date": "2026-12-10",
+      "timestamp": "2026-12-10T23:58:20+04:00",
+      "agent_id": "chief-of-staff",
+      "agent": "Chief of Staff",
+      "task": "Daily audit of all employees; ledger update; boss brief",
+      "status": "COMPLETED",
+      "artifact": "reports/2026-12-10/chief-audit.json",
+      "summary": "Audited 7 employees: 0 completed",
+      "chief_note": "Audit finished"
+    }
+  ]
+}
