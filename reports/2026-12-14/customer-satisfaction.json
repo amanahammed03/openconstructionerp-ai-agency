@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-14T12:47:58+04:00",
+  "agent_id": "customer-satisfaction",
+  "agent": "Customer Satisfaction",
+  "task": "FAQ updates and replies to synthetic customer enquiries",
+  "status": "FAILED",
+  "artifact": "",
+  "summary": "Employee run failed: no report written (exit 1, 2s: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jo)",
+  "next_action": "Check logs/employee_runner.log"
+}
